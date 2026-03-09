@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>华夏超级AI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #07111f, #0d1b2a, #10263d);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(8, 16, 30, 0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 24px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #7dd3fc;
+    }
+
+    .hero {
+      padding: 90px 0 60px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      color: #a5f3fc;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 54px;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .highlight {
+      color: #67e8f9;
+    }
+
+    .hero p {
+      color: #dbeafe;
+      font-size: 18px;
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border-radius: 14px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #22d3ee;
+      color: #062033;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 30px;
+      border-radius: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+
+    .hero-card h3 {
+      font-size: 24px;
+      margin-bottom: 16px;
+      color: #a5f3fc;
+    }
+
+    .hero-card p {
+      font-size: 16px;
+      line-height: 1.9;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      font-size: 36px;
+      margin-bottom: 18px;
+    }
+
+    .section-desc {
+      color: #cbd5e1;
+      font-size: 17px;
+      line-height: 1.9;
+      margin-bottom: 32px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 28px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(103,232,249,0.35);
+    }
+
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 14px;
+      color: #e0f2fe;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    .roadmap-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .roadmap-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #22d3ee;
+      color: #062033;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    footer {
+      padding: 40px 0 60px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div>
+        <div class="logo">华夏超级AI</div>
+        <div class="subtitle">聚用户算力与全民智慧，面向文明级问题</div>
+      </div>
+      <nav>
+        <a href="#mission">使命</a>
+        <a href="#priority">优先方向</a>
+        <a href="#modules">平台能力</a>
+        <a href="#roadmap">建设路线</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="badge">面向未来中国的超级AI协作平台</div>
+        <h1>
+          集用户电脑算力与大家的智慧，
+          <span class="highlight">打造真正属于中国的超级AI</span>
+        </h1>
+        <p>
+          这不是普通的网站，而是一个面向未来的智能协作平台。
+          它将连接用户电脑的空闲算力、全国人民的知识与创造力，
+          用来解决真正重要的问题：地球防护、教育升级、国防支撑，以及人类文明长期发展。
+        </p>
+
+        <div class="btns">
+          <a class="btn btn-primary" href="#mission">立即了解</a>
+          <a class="btn btn-secondary" href="#roadmap">查看路线</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>核心宣言</h3>
+        <p>第一优先级：研究地球急需的电磁保护大气与宇宙射线防护问题。</p>
+        <p>第二优先级：推动教育公平与全民智慧升级，让每个人都能拥有强大的 AI 助手。</p>
+        <p>第三优先级：支撑国防与关键领域安全，建设自主可控的中国智能基础设施。</p>
+        <p>我们的目标，是让超级 AI 不只是会回答问题，而是能够组织人类智慧、整合社会算力、参与真实世界建设。</p>
+      </div>
+    </section>
+
+    <section id="mission">
+      <h2 class="section-title">我们的使命</h2>
+      <p class="section-desc">
+        华夏超级AI希望构建一个真正属于中国的智能平台：既能汇聚设备算力，也能汇聚人的智慧。
+        每个普通人、研究者、教师、工程师、学生，都可以在这个平台上贡献自己的力量。
+        平台从现实出发，优先解决地球防护、教育、国防等高价值问题。
+      </p>
+    </section>
+
+    <section id="priority">
+      <h2 class="section-title">三大优先方向</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>地球防护</h3>
+          <p>
+            研究电磁保护大气、宇宙射线预警、地球环境防护等问题，
+            让 AI 面向人类文明长期生存而服务。
+          </p>
+        </div>
+        <div class="card">
+          <h3>教育升级</h3>
+          <p>
+            让每个人拥有高质量 AI 导师、学习助手与科研伙伴，
+            推动教育公平与全民智慧提升。
+          </p>
+        </div>
+        <div class="card">
+          <h3>国防支撑</h3>
+          <p>
+            建设安全、自主、可控的智能基础设施，
+            为国家关键领域提供长期支撑能力。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <h2 class="section-title">平台能力设计</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>算力汇聚</h3>
+          <p>用户可以在授权前提下贡献自己电脑的空闲 CPU/GPU 资源，逐步形成分布式智能网络。</p>
+        </div>
+        <div class="card">
+          <h3>智慧共创</h3>
+          <p>用户不仅贡献机器性能，也能贡献方案、知识、问题、判断和创造力。</p>
+        </div>
+        <div class="card">
+          <h3>任务平台</h3>
+          <p>把科学问题、教育问题、工程问题组织成协作任务，形成真正的问题解决平台。</p>
+        </div>
+        <div class="card">
+          <h3>中国自主AI</h3>
+          <p>构建自主可控的网站平台与后续 AI 基础设施，让核心能力掌握在自己手中。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <h2 class="section-title">网站建设路线</h2>
+      <div class="roadmap-item">
+        <div class="roadmap-num">1</div>
+        <div>先上线使命官网：主页、愿景、优先方向、加入入口。</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-num">2</div>
+        <div>增加注册登录、个人主页、建议提交、智慧共创社区。</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-num">3</div>
+        <div>增加任务广场：科研、教育、工程、战略问题众包协作。</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-num">4</div>
+        <div>开发算力共享客户端，在用户同意下汇聚空闲电脑资源。</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-num">5</div>
+        <div>逐步形成真正的分布式中国超级AI平台。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      华夏超级AI · 聚中国智慧与算力 · 面向文明级问题
+    </div>
+  </footer>
+</body>
+</html>
